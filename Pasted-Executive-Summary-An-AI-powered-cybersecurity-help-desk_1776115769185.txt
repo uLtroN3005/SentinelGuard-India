@@ -1,0 +1,46 @@
+Executive Summary
+An AI-powered cybersecurity help desk chatbot for Indian citizens who have been victims of cyber fraud. Users describe what happened in plain language and the AI drafts a professional complaint statement ready to submit on the Indian Cyber Crime Portal (cybercrime.gov.in).
+
+Target Users
+General public in India, especially non-technical users
+People who have just been scammed or suspect fraud
+Often stressed, confused, or panicking — need clear, simple guidance
+May include elderly users unfamiliar with formal complaint processes
+Proposed Solution
+A dark-themed AI chat interface where users describe their fraud experience conversationally. The AI extracts key details, asks follow-up questions if needed, and generates a formatted, professional complaint statement. Alongside the draft, it surfaces relevant government helplines and next steps.
+
+Core Features (MVP)
+Conversational intake form — User describes what happened in their own words via chat
+AI complaint drafter — Converts the user's story into a formal, structured complaint in legal/professional language suitable for cybercrime.gov.in
+Key details extraction — AI identifies and confirms: type of fraud, date/time, amount lost, platform used, accused details if known
+Government helplines sidebar/panel — Always-visible quick access to: Cybercrime Helpline 1930, cybercrime.gov.in, RBI Sachet, TRAI DND
+Filing instructions — Step-by-step guide on how to submit the generated complaint on the portal
+Copy/Download complaint — One-click copy or PDF download of the drafted statement
+Suggested evidence checklist — AI lists what screenshots/documents the user should gather before filing
+Out of Scope for MVP
+Auto-filling the cybercrime.gov.in portal form
+Email/SMS sending of complaints to authorities
+User accounts or complaint history saving
+Multi-language support (Hindi, regional languages) — high value but v2
+"Am I being scammed?" advisory mode
+Cybersecurity tips/education section
+Pages / Screens
+Landing Page — Hero section explaining what the tool does, CTA to start ("Describe what happened"), trust signals (official helpline numbers, disclaimer)
+Chat Interface — Main screen, dark themed chat window, AI guides user through describing the incident, helplines panel always visible on side
+Complaint Preview Page — Generated formal statement displayed cleanly, copy/download buttons, evidence checklist, link to cybercrime.gov.in with filing instructions
+Design Direction
+Dark cyber theme — Deep dark background (#0a0a0f), cyan (#00d4ff) and electric blue accents, clean monospace or modern sans-serif fonts
+Glowing UI elements, subtle grid/circuit patterns in background
+Despite dark aesthetic, text must be high contrast and highly readable — accessibility first
+Official, trustworthy feel — not gimmicky. Think "serious cybersecurity tool" not "hacker movie"
+Mobile-first layout — many users will be on phones
+Technical Notes
+No authentication required — anonymous use, no login for v1
+No database needed — stateless, no complaint data stored (important for privacy)
+AI integration — GPT-4 or similar for complaint drafting and conversation
+PDF generation — for complaint download
+No third-party payment or email integrations
+Static helpline data hardcoded (1930, cybercrime.gov.in, RBI Sachet portal, TRAI)
+
+use this for web page referevce 
+https://6000-firebase-studio-1776106581911.cluster-qxqlf3vb3nbf2r42l5qfoebdry.cloudworkstations.dev/

@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: complaints
+    description: Cyber fraud complaint drafting operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /complaints/draft:
+    post:
+      operationId: draftComplaint
+      tags: [complaints]
+      summary: Draft a cyber fraud complaint
+      description: Creates a formal complaint draft, extracted details, follow-up questions, and filing guidance from the user's plain-language incident description.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DraftComplaintRequest"
+      responses:
+        "200":
+          description: Draft generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DraftComplaintResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Drafting failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    DraftComplaintRequest:
+      type: object
+      properties:
+        incidentDescription:
+          type: string
+          minLength: 20
+          description: User's plain-language description of the cyber fraud incident.
+        knownDetails:
+          type: object
+          additionalProperties:
+            type: string
+          description: Optional answers or details already collected in the UI.
+      required:
+        - incidentDescription
+    ExtractedComplaintDetails:
+      type: object
+      properties:
+        fraudType:
+          type: ["string", "null"]
+        incidentDateTime:
+          type: ["string", "null"]
+        amountLost:
+          type: ["string", "null"]
+        platformOrChannel:
+          type: ["string", "null"]
+        accusedDetails:
+          type: ["string", "null"]
+        paymentDetails:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+      required:
+        - fraudType
+        - incidentDateTime
+        - amountLost
+        - platformOrChannel
+        - accusedDetails
+        - paymentDetails
+        - location
+    HelplineResource:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        url:
+          type: ["string", "null"]
+        note:
+          type: string
+      required:
+        - name
+        - value
+        - url
+        - note
+    DraftComplaintResponse:
+      type: object
+      properties:
+        summary:
+          type: string
+        extractedDetails:
+          $ref: "#/components/schemas/ExtractedComplaintDetails"
+        followUpQuestions:
+          type: array
+          items:
+            type: string
+        complaintStatement:
+          type: string
+        evidenceChecklist:
+          type: array
+          items:
+            type: string
+        filingSteps:
+          type: array
+          items:
+            type: string
+        helplines:
+          type: array
+          items:
+            $ref: "#/components/schemas/HelplineResource"
+        urgentActions:
+          type: array
+          items:
+            type: string
+        disclaimer:
+          type: string
+      required:
+        - summary
+        - extractedDetails
+        - followUpQuestions
+        - complaintStatement
+        - evidenceChecklist
+        - filingSteps
+        - helplines
+        - urgentActions
+        - disclaimer
